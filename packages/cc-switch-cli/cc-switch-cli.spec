@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global package_version 5.10.3
+%global package_version 5.10.4
 
 Name:           cc-switch-cli
 Version:        %{package_version}
