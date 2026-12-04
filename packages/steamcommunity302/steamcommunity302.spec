@@ -1,14 +1,15 @@
 %global debug_package %{nil}
 %global __os_install_post %{nil}
 %global _build_id_links none
+%global __provides_exclude_from ^(/opt/%{name}|/usr/lib/%{name})/.*$
+%global __requires_exclude_from ^(/opt/%{name}|/usr/lib/%{name})/.*$
 %global package_version 14.0.02
-%global package_date 2026/02
 
 %ifarch x86_64
-%global upstream_arch AMD64
+%global upstream_arch x64
 %endif
 %ifarch aarch64
-%global upstream_arch ARM64
+%global upstream_arch arm64
 %endif
 
 Name:           steamcommunity302
@@ -19,29 +20,23 @@ Summary(zh_CN): 羽翼城制作的 Steam、Github 等反代加速工具
 
 License:        CC-BY-NC-4.0
 URL:            https://www.dogfight360.com/blog/18682/
-Source0:        https://www.dogfight360.com/blog/wp-content/uploads/%{package_date}/steamcommunity_302_Linux_%{upstream_arch}_V%{version}.tar.gz
-Source1:        302_icon.ico
-Source2:        s302
-Source3:        Steamcommunity_302.desktop
+Source0:        https://www.dogfight360.com/Usbeam/V15/Steamcommunity_302_%{version}_Linux_WebKit_%{upstream_arch}.AppImage
+Source1:        s302
 
 ExclusiveArch:  x86_64 aarch64
 
+Requires:       fuse-libs
 Requires:       nss
+Requires:       nss-tools
 Requires:       libnetfilter_queue
-Requires:       gtk3
-Requires:       glibc
-Requires:       libgcc
-Requires:       libstdc++
-Requires:       zlib
-Requires:       sudo
-Requires:       /usr/bin/xhost
+Requires:       polkit
+Requires:       python3
 
-Recommends:     zenity
-Suggests:       kdialog
 Suggests:       iptables
 Suggests:       nftables
 Suggests:       firewalld
 Suggests:       ufw
+Suggests:       sudo
 
 %description
 Steamcommunity 302 is a reverse proxy acceleration tool for Steam, GitHub,
@@ -51,29 +46,34 @@ and related services. Use the s302 command to start it.
 羽翼城制作的 Steam、Github 等反代加速工具，使用 s302 命令启动。
 
 %prep
-%autosetup -n Steamcommunity_302
+%setup -c -T
+cp -p %{SOURCE0} ./steamcommunity302.AppImage
+chmod 0755 ./steamcommunity302.AppImage
+./steamcommunity302.AppImage --appimage-extract
 
 %build
-# Upstream ships prebuilt binaries.
+# Upstream ships prebuilt AppImage and binaries.
 
 %install
-install -d %{buildroot}/opt/%{name}
-cp -a ./ %{buildroot}/opt/%{name}/
+install -Dm755 ./steamcommunity302.AppImage %{buildroot}/opt/%{name}/steamcommunity302.AppImage
 
-chmod 0755 \
-    %{buildroot}/opt/%{name}/Steamcommunity_302 \
-    %{buildroot}/opt/%{name}/steamcommunity_302.cli \
-    %{buildroot}/opt/%{name}/steamcommunity_302.caddy
+install -Dm755 squashfs-root/usr/bin/steamcommunity_302.cli %{buildroot}/usr/lib/%{name}/steamcommunity_302.cli
+install -Dm755 squashfs-root/usr/bin/steamcommunity_302.caddy %{buildroot}/usr/lib/%{name}/steamcommunity_302.caddy
+install -Dm755 squashfs-root/usr/bin/s302-service-installer %{buildroot}/usr/lib/%{name}/s302-service-installer
+install -Dm755 squashfs-root/usr/bin/iframe_api %{buildroot}/usr/lib/%{name}/iframe_api
+install -Dm644 squashfs-root/usr/bin/iframe_api.js %{buildroot}/usr/lib/%{name}/iframe_api.js
+install -Dm644 squashfs-root/usr/bin/S302_rules.ini %{buildroot}/usr/lib/%{name}/S302_rules.ini
+install -Dm644 squashfs-root/usr/bin/s302-service-manifest.json %{buildroot}/usr/lib/%{name}/s302-service-manifest.json
 
-install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/pixmaps/%{name}.ico
-install -Dm755 %{SOURCE2} %{buildroot}%{_bindir}/s302
-install -Dm644 %{SOURCE3} %{buildroot}%{_datadir}/applications/%{name}.desktop
+install -dm755 %{buildroot}%{_bindir}
+ln -s /usr/lib/%{name}/steamcommunity_302.cli %{buildroot}%{_bindir}/steamcommunity302-cli
+install -Dm755 %{SOURCE1} %{buildroot}%{_bindir}/s302
 
 %files
 %{_bindir}/s302
+%{_bindir}/steamcommunity302-cli
 /opt/%{name}/
-%{_datadir}/pixmaps/%{name}.ico
-%{_datadir}/applications/%{name}.desktop
+/usr/lib/%{name}/
 
 %changelog
 * Wed Apr 22 2026 Hansel <hansel@example.com> - 14.0.02-1

@@ -209,8 +209,9 @@ def compact_upstream_data(config, data):
 
     for var_name in transforms:
         value = pick_upstream_value(data, var_name)
-        if value is not None:
-            result[var_name] = value
+        if value is None:
+            raise RuntimeError(f"missing upstream value for {var_name}")
+        result[var_name] = value
 
     # Keep commonly used metadata for update_spec.py output and changelog logic.
     for key in ("version", "sha", "short", "date", "msg"):
@@ -227,6 +228,7 @@ def is_update_needed(config, data):
 
     content = spec_path.read_text()
     transforms = config.get("transforms", get_default_transforms(config))
+    needs_update = False
 
     for var_name, rule in transforms.items():
         upstream_value = pick_upstream_value(data, var_name)
@@ -238,6 +240,6 @@ def is_update_needed(config, data):
         pattern = rf'%global\s+{var_name}\s+{re.escape(expected_value)}'
 
         if re.search(pattern, content) is None:
-            return True
+            needs_update = True
 
-    return False
+    return needs_update
