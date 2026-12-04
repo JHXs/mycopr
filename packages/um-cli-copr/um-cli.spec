@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global package_version 0.2.19
+%global package_version 0.2.20
 
 Name:           um-cli
 Version:        %{package_version}

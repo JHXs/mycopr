@@ -12,8 +12,8 @@
 %global __brp_check_rpaths %{nil}
 
 %global appid       com.cmic.mcloud
-%global kylinv      111
-%global package_version 1.1.1
+%global kylinv      112
+%global package_version 1.1.2
 
 Name:           mcloud
 Version:        %{package_version}

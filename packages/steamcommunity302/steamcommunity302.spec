@@ -3,7 +3,7 @@
 %global _build_id_links none
 %global __provides_exclude_from ^(/opt/%{name}|/usr/lib/%{name})/.*$
 %global __requires_exclude_from ^(/opt/%{name}|/usr/lib/%{name})/.*$
-%global package_version 14.0.02
+%global package_version 15.0.10
 
 %ifarch x86_64
 %global upstream_arch x64
