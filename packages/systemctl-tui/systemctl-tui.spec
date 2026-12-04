@@ -8,9 +8,10 @@ Summary:        A fast, simple TUI for interacting with systemd services and the
 
 License:        MIT
 URL:            https://github.com/rgwood/systemctl-tui
-Source0:        %{URL}/releases/download/v%{version}/systemctl-tui-%{_arch}-unknown-linux-musl.tar.gz
-Source1:        %{URL}/raw/refs/tags/v%{version}/LICENSE
-Source2:        %{URL}/raw/refs/tags/v%{version}/README.md
+Source0:        %{URL}/releases/download/v%{version}/systemctl-tui-x86_64-unknown-linux-musl.tar.gz
+Source1:        %{URL}/releases/download/v%{version}/systemctl-tui-aarch64-unknown-linux-musl.tar.gz
+Source2:        %{URL}/raw/refs/tags/v%{version}/LICENSE
+Source3:        %{URL}/raw/refs/tags/v%{version}/README.md
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -19,10 +20,14 @@ systemctl-tui is an unofficial terminal user interface for systemctl, providing
 an interactive way to inspect and manage systemd units.
 
 %prep
-# autosetup: 此处文件在tar包根目录的，添加 -c 参数（会创建目录）
-%autosetup -c
-cp -p %{SOURCE1} LICENSE
-cp -p %{SOURCE2} README.md
+%ifarch x86_64
+%setup -q -c -T -a 0
+%endif
+%ifarch aarch64
+%setup -q -c -T -a 1
+%endif
+cp -p %{SOURCE2} LICENSE
+cp -p %{SOURCE3} README.md
 
 %build
 # no build steps needed
