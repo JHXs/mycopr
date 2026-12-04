@@ -1,7 +1,7 @@
 %global         debug_package %{nil}
-%global package_version 11.6
+%global package_version 11.16
 %global         proton_name   GE-Proton
-%global proton_ver 11-6
+%global proton_ver 11-16
 %global         proton_nv     %{proton_name}%{proton_ver}
 %global         proton_dir    %{_datadir}/steam/compatibilitytools.d/%{name}
 
@@ -15,7 +15,8 @@ Summary:        Compatibility tool for Steam Play based on Wine and additional c
 License:        BSD-3-Clause AND LGPL-2.1-or-later AND LGPL-2.0-or-later AND MIT AND Zlib AND MPL-2.0 AND OFL-1.1 AND GPL-2.0-or-later AND BSD-2-Clause AND MS-PL
 
 URL:            https://github.com/GloriousEggroll/proton-ge-custom
-Source0:        %{url}/releases/download/%{proton_nv}/%{proton_nv}.tar.gz
+Source0:        %{url}/releases/download/%{proton_nv}/%{proton_nv}-x86_64.tar.gz
+ExclusiveArch:  x86_64
 
 Requires:       vulkan-loader%{?_isa}
 Requires:       mesa-vulkan-drivers%{?_isa}
@@ -25,7 +26,7 @@ GE-Proton is GloriousEggroll's custom build of Proton, tracking bleeding-edge
 Proton Experimental Wine. It includes improvements not found in Valve's Proton.
 
 %prep
-%autosetup -n %{proton_nv}
+%autosetup -n %{proton_nv}-x86_64
 
 %build
 sed -i 's/"GE-Proton[^"]*"/"ge-proton"/' compatibilitytool.vdf
