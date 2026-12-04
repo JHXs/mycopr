@@ -11,7 +11,7 @@ Summary:        Universal proxy client for Linux applications
 
 License:        MIT
 URL:            %{forgeurl}
-Source0:        %{forgeurl}/releases/download/v%{version}/ProxyBridge-Linux-v%{version}.tar.gz
+Source0:        %{forgeurl}/releases/download/v%{version}/ProxyBridge-Linux-x64-v%{version}.tar.gz
 Source1:        proxybridge.desktop
 Source2:        proxybridge-gui-launcher
 Source3:        proxybridge.png

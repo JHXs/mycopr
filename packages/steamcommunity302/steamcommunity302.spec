@@ -5,13 +5,6 @@
 %global __requires_exclude_from ^(/opt/%{name}|/usr/lib/%{name})/.*$
 %global package_version 15.0.10
 
-%ifarch x86_64
-%global upstream_arch x64
-%endif
-%ifarch aarch64
-%global upstream_arch arm64
-%endif
-
 Name:           steamcommunity302
 Version:        %{package_version}
 Release:        1%{?dist}
@@ -20,10 +13,10 @@ Summary(zh_CN): 羽翼城制作的 Steam、Github 等反代加速工具
 
 License:        CC-BY-NC-4.0
 URL:            https://www.dogfight360.com/blog/18682/
-Source0:        https://www.dogfight360.com/Usbeam/V15/Steamcommunity_302_%{version}_Linux_WebKit_%{upstream_arch}.AppImage
+Source0:        https://www.dogfight360.com/Usbeam/V15/Steamcommunity_302_%{version}_Linux_WebKit_x64.AppImage
 Source1:        s302
 
-ExclusiveArch:  x86_64 aarch64
+ExclusiveArch:  x86_64
 
 Requires:       fuse-libs
 Requires:       nss
