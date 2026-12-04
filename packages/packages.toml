@@ -43,13 +43,6 @@ spec = "packages/ge-proton/ge-proton.spec"
 copr_repos = ["ikunji/mycopr"]
 transforms = { package_version = "strip_v, strip:GE-Proton, dot", proton_ver = "strip_v, strip:GE-Proton" }
 
-[cto2api]
-type = "github_commit"
-repo = "wyeeeee/cto2api"
-spec = "packages/cto2api/cto2api.spec"
-copr_repos = ["ikunji/mycopr", "ikunji/cto2api"]
-transforms = { commit = "raw", commit_ts = "raw" }
-
 [krunner-pinyin-search]
 type = "github_commit"
 repo = "AOSC-Dev/krunner-pinyin-search"
