@@ -1,4 +1,5 @@
 %global         debug_package %{nil}
+%global         __brp_check_rpaths %{nil}
 %global package_version 11.16
 %global         proton_name   GE-Proton
 %global proton_ver 11-16
