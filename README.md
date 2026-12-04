@@ -21,7 +21,6 @@
 | `zotero` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/zotero/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/zotero/) |
 | `rbw` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/rbw/package/rbw/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/rbw/package/rbw/) |
 | `rbw-menu` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/rbw/package/rbw-menu/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/rbw/package/rbw-menu/) |
-| `steamcommunity302` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/steamcommunity302/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/steamcommunity302/) |
 | `systemctl-tui` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/systemctl-tui/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/systemctl-tui/) |
 | `computer-use-linux` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/computer-use-linux/package/computer-use-linux/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/computer-use-linux/package/computer-use-linux/) |
 | `blesh` | [![Copr build status](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/blesh/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ikunji/mycopr/package/blesh/) |

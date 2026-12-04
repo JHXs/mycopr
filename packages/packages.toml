@@ -75,12 +75,6 @@ repo = "rbuchberger/rbw-menu"
 spec = "packages/rbw-menu/rbw-menu.spec"
 copr_repos = ["ikunji/mycopr", "ikunji/rbw"]
 
-[steamcommunity302]
-type = "aur"
-repo = "steamcommunity302"
-spec = "packages/steamcommunity302/steamcommunity302.spec"
-copr_repos = ["ikunji/mycopr"]
-
 [systemctl-tui]
 type = "github_release"
 repo = "rgwood/systemctl-tui"
