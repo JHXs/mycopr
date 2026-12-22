@@ -4,8 +4,8 @@
 %global _build_id_links none
 %global __provides_exclude_from ^/opt/Antigravity/.*$
 %global __requires_exclude ^lib(EGL|GLESv2|ffmpeg|vk_swiftshader|vulkan)\.so.*$
-%global package_version 2.37.0
-%global upstream_build 6712985268387840
+%global package_version 2.42.0
+%global upstream_build 6194469217894400
 
 Name:           antigravity
 Version:        %{package_version}
